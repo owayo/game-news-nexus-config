@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schema/source.schema.json
+schema: 2
+min_app_version: '26.11.6'
+id: azur_promilia
+name: 'アズールプロミリア'
+homepage: 'https://azurpromilia.jp/news/list'
+icon: 'https://webusstatic.yo-star.com/azurpromilia-jp/azurpromilia-jp-official-2026/prod/azurpromiliajpofficial2026/assets/favicon-CqtBkyih.ico'
+lists:
+  - kind: json
+    request:
+      url: 'https://azurpromilia.jp/official/api/webcms/official'
+      query: { key: 'news', size: '50' }
+    items: '/data/rows'
+    fields:
+      id: '/id'
+      title: '/title'
+      url: 'https://azurpromilia.jp/news/{{/id}}'
+      published: '/publishTime'
+      body: '/content'
+    pages: { kind: page, param: 'index', max_pages: 4 }

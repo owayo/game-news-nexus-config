@@ -1,0 +1,21 @@
+# カタログのグループ。アプリのソース画面での並び順と見出しになる。
+# default: true のグループのソースは、利用者のアプリがカタログを初めて取り込んだときに on になる。
+# あとから足したソースは、利用者のアプリには off のまま加わる (利用者がソース画面で on にする)。
+# アプリの設定「新しいゲームを自動で追加する」を入れている利用者と、この設定のない前の版のアプリでは、
+# default: true のグループに足したソースが on で加わる。
+groups:
+  - id: dmm
+    name: DMM GAMES
+    description: 'DMM GAMES / FANZA GAMES のタイトルのお知らせ (FANZA GAMES の版は、設定で 18 歳以上と同意したときだけ使う)'
+    default: false
+  - id: hoyoverse
+    name: HoYoverse
+    description: '原神・崩壊：スターレイル・ゼンレスゾーンゼロ・プチプラネットの公式ニュース'
+    default: true
+  - id: official
+    name: ゲーム公式
+    description: 'ゲームの運営・配信元のお知らせ'
+    default: false
+  - id: media
+    name: ゲームメディア
+    description: 'ゲーム情報サイトの RSS'

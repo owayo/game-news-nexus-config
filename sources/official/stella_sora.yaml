@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schema/source.schema.json
+schema: 2
+min_app_version: '26.11.6'
+id: stella_sora
+name: 'ステラソラ'
+homepage: 'https://stellasora.jp/news/'
+icon: 'https://webusstatic.yo-star.com/stellasora-jp/stellasora-jp-official-frontend-2025/main/ssjpofficial2025/favicon.png'
+lists:
+  - kind: json
+    request:
+      url: 'https://stellasora.jp/api/resource/news'
+      query: { index: '1', size: '20', type: 'latest' }
+    items: '/data/rows'
+    fields:
+      id: '/id'
+      title: '/title'
+      url: '/link'
+      published: '/publishTime'
+      image: '/thumbnail'
+      note: '/typeLabel'
+detail:
+  kind: json
+  request:
+    url: 'https://stellasora.jp/api/resource/news/{{item.id}}'
+  fields:
+    body: '/data/news/content'

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schema/source.schema.json
+schema: 2
+min_app_version: '26.11.6'
+id: shinovi_nexus
+name: 'シノビNEXUS –閃乱カグラ–'
+homepage: 'https://hpgames.jp/shinovi-nexus/news/'
+icon: 'https://hpgames.jp/shinovi-nexus/assets/img/android-chrome-192x192.png'
+lists:
+  - kind: html
+    request:
+      url: 'https://hpgames.jp/shinovi-nexus/news/'
+    items: '.news__item > a.news__item-link[href]'
+    fields:
+      title: '.news__item-title'
+      published: { selector: 'time.news__item-date', attr: datetime }
+      note: '.news__item-tag--category'
+detail:
+  kind: html
+  fields:
+    body: 'article.news-detail__article .under__article-body'

@@ -1,0 +1,32 @@
+# プチプラネット
+# yaml-language-server: $schema=../../schema/source.schema.json
+schema: 2
+min_app_version: '26.11.6'
+id: petit_planet
+name: プチプラネット
+homepage: 'https://planet.hoyoverse.com/ja-jp/news'
+icon: 'https://planet.hoyoverse.com/favicon.png'
+tags:
+  - hoyoverse
+note: '日本語公式サイトのニュース・お知らせ・イベントを取得する'
+# dtStartTime は UTC+8。事前ダウンロード開始の告知は API の 9:00 が日本時間の 10:00 に当たる。
+timezone: Asia/Shanghai
+schedule:
+  timezone: Asia/Tokyo
+lists:
+  - kind: json
+    request:
+      # iChanId 1277 はニュース・お知らせ・イベントをまとめたチャンネル。
+      url: 'https://sg-public-api-static.hoyoverse.com/content_v2_user/app/907f8382b1f64f32/getContentList'
+      query:
+        iChanId: '1277'
+        sLangKey: 'ja-jp'
+        iPageSize: '30'
+    pages: { kind: page, param: 'iPage', max_pages: 3 }
+    items: '/data/list'
+    fields:
+      id: '/iInfoId'
+      title: '/sTitle'
+      url: 'https://planet.hoyoverse.com/ja-jp/news/{{/iInfoId}}'
+      published: '/dtStartTime'
+      body: '/sContent'
