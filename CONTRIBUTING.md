@@ -47,7 +47,7 @@ channel: news                 # お知らせ (既定。省略可)
 timezone: Asia/Tokyo          # 時差のない日時をどの地域の時刻として読むか (既定 Asia/Tokyo)
 schedule:                     # 本文の予定 (メンテナンスなど) の日時を読む地域時刻 (任意。後述)
   timezone: Asia/Tokyo
-interval_minutes: 60          # 取得間隔の目安 (分)。省略時はアプリの設定
+interval_minutes: 60          # 取得間隔 (60 分以上)。省略時はアプリの設定
 max_items: 50                 # 1 回の取得で読む記事の上限 (既定 100)
 adult: true                   # 成人向け (FANZA GAMES の版など)。任意。後述
 general_edition: example_game # 同じゲームの一般向けの版の ID (成人向けの版だけ。任意。後述)

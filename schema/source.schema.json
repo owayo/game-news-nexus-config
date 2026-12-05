@@ -88,7 +88,7 @@
         "null"
       ],
       "format": "uint32",
-      "minimum": 0
+      "minimum": 60
     },
     "max_age_days": {
       "description": "これより古い記事は取り込まない (日)。省略時はアプリ設定の既定値。",
