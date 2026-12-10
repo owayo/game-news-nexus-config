@@ -253,7 +253,7 @@ detail:
 
 本文は次の順に整えます。安全のためのタグ・属性・URL の除去は、設定によらず必ず行います。
 
-1. `format: text` なら HTML の特殊文字を逃がす
+1. `format: text` なら HTML の特殊文字を逃がす (`format: auto` は記事ごとに決める。後述)
 2. `replace` の正規表現で置き換える
 3. `image_in_body: true` なら記事の画像を先頭に入れる
 4. `remove` のセレクタに合う要素を取り除く
@@ -261,7 +261,7 @@ detail:
 
 ```yaml
 body:
-  format: text               # html (既定) か text
+  format: text               # html (既定)・text・auto
   newlines_to_br: true       # 改行を <br> にする (text では常に行う)
   image_in_body: true
   base_url: 'https://example.com/news/'   # 相対 URL の基準 (既定は本文を取ったページ)
@@ -269,6 +269,26 @@ body:
   replace:
     - pattern: '([^\r\n]+\.jpg)[\r\n]+'
       with: '<img src="https://example.com/news/$1">'   # $1 は括弧の中
+```
+
+### テキストと HTML が混ざる本文 (`format: auto`)
+
+同じ項目にテキストの記事と HTML の記事を混ぜて返す配信元では、`format: auto` を書きます。
+記事ごとに、置換の前の本文に HTML の要素の開始タグ (`<p>`・`<br>`・`<img src="...">` など) があれば `html`、なければ `text` と同じに扱います。
+
+- `<告知>`・`a < b`・知らない名前のタグ (`<Enter>`)・コメントの中のタグ・終了タグや文字参照だけの本文はテキストです。
+- HTML と決めた記事の改行は、`newlines_to_br: true` を書かなければ改行になりません (HTML の書き方どおり)。
+- `replace` はどちらの記事にも効きます。テキストの記事だけに当てたい置き換えは、HTML の記事に現れない形にします
+  (画像のファイル名だけの行を画像にするなら、`(?m)^` と行末で行全体を囲む)。
+- `format: auto` を使うソースは `min_app_version` を `'26.12.105'` 以上にします。
+
+```yaml
+body:
+  format: auto
+  base_url: 'https://example.com/news/'   # HTML の記事の相対の画像と、置き換えで入れる画像の基準
+  replace:
+    - pattern: '(?m)^([0-9A-Za-z_./-]+\.(?i:jpe?g|png|gif))(?:[\r\n]+|\z)'
+      with: '<img src="$1">'
 ```
 
 ## 本文の予定の地域時刻 (`schedule`)
@@ -368,7 +388,8 @@ URL のスキームとホストの部分には差し込めません。
 
 - `schema` は書式の版で、今は `2` です。
 - `min_app_version` は、このソースを読めるアプリの最小の版です。カタログでは必須です。
-  使っている機能が入った版以上を書きます (今の機能はすべて `26.11.6` から使えます)。足りなければ `gnn check` が教えてくれます。
+  使っている機能が入った版以上を書きます (`body.format: auto` は `26.12.105` から、ほかの機能はすべて `26.11.6` から使えます)。
+  足りなければ `gnn check` が教えてくれます。
 - アプリは、自分より新しい版を求めるファイルを読まず、そのソースの前の版を使い続けます。
 
 ## 安全のための決まり
