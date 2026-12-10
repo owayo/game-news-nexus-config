@@ -8,7 +8,7 @@ groups:
     default: true
   - id: hoyoverse
     name: HoYoverse
-    description: '原神・崩壊：スターレイル・ゼンレスゾーンゼロの公式ニュース'
+    description: '原神・崩壊：スターレイル・ゼンレスゾーンゼロ・プチプラネットの公式ニュース'
     default: true
   - id: official
     name: ゲーム公式
